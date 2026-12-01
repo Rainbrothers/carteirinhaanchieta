@@ -1,0 +1,261 @@
+@charset "utf-8";
+/* CSS Document */
+.img_cabecalho{
+/*	width: 928px; */
+  width: 1122px;
+}
+@media screen and (max-width: 768px) {
+	.img_cabecalho{
+		width: 750px;
+	}
+	.div_principal{
+		height: 140px;
+	}
+}
+@media screen and (max-width: 550px) {
+	.img_cabecalho{
+		width: 550px;
+	}
+	.div_principal{
+		height: 170px;
+	}
+	
+}
+@media screen and (max-width: 414px) {
+	.img_cabecalho{
+		width: 400px;
+	}
+	.div_principal{
+		height: 190px;
+	}
+}
+@media screen and (max-width: 350px) {
+	.img_cabecalho{
+		width: 300px;
+	}
+}
+
+.fundoCabecalho{
+	color: #174883;
+	width: 100%;
+	margin: 0;
+	padding: 5px;
+	border-bottom: solid 3px #174883;
+}
+
+
+.fundoCabecalhoMenu{
+	background-color: #004884;
+	width: 100%;
+	margin: 0;
+	padding: 5px;
+	color: #FFFFFF;
+	font-size:14px;
+}
+
+.fundoRodape{
+	background-color: #004884;
+	width: 100%;
+	margin: 0;
+	padding: 5px;
+	color: #686B6F;
+}
+
+.fundoBody{
+	width: 100%;
+	margin: 0;
+	padding: 5px;
+	font-family: verdana;
+	font-size: 14px;
+	color: #5C5C5C;
+}
+
+@media (min-width: 992px) {
+	.espacoTexto01{
+		min-height:350px;
+	}
+	.paddingTexto01{
+		padding-top: 100px;
+	}
+}
+
+.divMenuItem:hover{
+	cursor: pointer;
+}
+
+.btn_enturmar{
+	padding: 15px !important;
+	margin: 15px !important; 
+	width: 180px !important;
+}
+
+ .k-grid-norecords{
+	 line-height: 50px !Important;
+ }
+
+ .textos{
+	padding: 20px 0px 5px 0px;
+ }
+
+.div_posicao_int{
+    float:left; 
+    margin-right: 25px;
+}
+
+.div_posicao_rig{
+    float:right; 
+}
+
+.divPosicaor{
+    border: none; 
+    float: right; 
+    width: auto; 
+    margin-right: 15px; 
+    margin-left: 10px;
+	padding: 10px;
+}
+
+.divPosicao{
+    border: none; 
+    float: left; 
+    width: auto; 
+    margin-right: 10px; 
+	margin-left: 15px;
+	padding: 10px;
+}
+
+.div_txt_principal{
+	width: 40%;
+}
+
+.btn_ativo{
+    font-size: 16px !Important;
+}
+
+.imagem_fechada{
+    filter: grayscale(100%) !important;
+}
+
+.botao_sem_imagem {
+    width: 120px !Important;
+    height: 52px !Important;
+}
+
+
+.div_imprimir_imagens{
+    float: left; 
+    padding: 20px; 
+    text-align: center; 
+    cursor:pointer; 
+    margin-right:25px; 
+    width: 100px; 
+    margin-bottom: 10px;
+}
+
+.fieldlist {
+    margin: 0 0 -1em;
+    padding: 0;
+}
+
+.fieldlist2 {
+	margin: 0 0 -1em;
+}
+
+.fieldlist li {
+    list-style: none;
+    padding-bottom: 1em;
+}
+
+.fieldlist2 li {
+    list-style: none;
+    padding-bottom: 1em;
+}
+
+.cls_field{
+    border: solid 1px !important;
+    padding: 5px !important;
+    border-color: #0086C8 !important;
+}
+
+.texto_doc{
+    color: #0A71B7;
+    font-weight: bold;
+}
+
+.k-grid-Perfil{
+    background-color: #428BCA !Important;
+    color: #FFFFFF !Important;
+ }
+
+ .k-grid-Aprovar{
+	background-color: #008040 !Important;
+	color: #FFFFFF !Important;
+ }
+ 
+ .k-grid-Reprovar{
+	 background-color: #F70000 !Important;
+	 color: #FFFFFF !Important;
+ }
+
+ .k-tabstrip-items .k-item{
+	background-color: #FFFFFF !Important;
+ }
+
+
+.k-grid-excel{
+    background-color: #217647 !Important;
+    color: #FFFFFF !Important;
+}
+
+.k-grid-candidatos{
+	background-color: #428BCA !Important;
+	color: #FFFFFF !Important;
+ }
+ .k-grid-convocar{
+	background-color: #00A600 !Important;
+	color: #FFFFFF !Important;
+ }
+ .k-grid-ensalar{
+	background-color: #00A600 !Important;
+	color: #FFFFFF !Important;
+ }
+ .k-grid-desclassificado{
+	color: #FFFFFF !Important;
+ }
+
+.cls_asterisco{
+	color: #FF0000;
+}
+
+.header_contrato{
+	padding:15px; 
+	background-color: #0E69B0; 
+	color:#ffffff;  
+	border-radius: 10px 10px 0px 0px;
+}
+
+.card{
+	background-color: #f3f3f3;
+}
+
+hr{
+	border-color: #d6d6d6 !important;
+}
+
+.div_check{
+	float:left;
+	text-align: center;
+	margin-right: 20px;
+}
+
+.check{
+	width: 20px;
+	height:20px;
+}
+
+.img_logo{
+	width: 150px;
+	margin-top: 10px;
+	margin-left: 35%;
+	
+}

@@ -1,0 +1,450 @@
+var v_VISUAL_PARA;
+var v_ALUNO;
+var v_FOTO_PESSOA;
+
+
+$(document).ready(function() {
+
+  carregaCombos();
+  $("#carregando").hide();
+  $(".ContainerAlunos").hide();
+  $("#carteirinha").hide();
+  $('#modal_webcam').hide();
+  $('#modal_foto').hide();
+  $('#base_img').hide();
+
+  $("#foto_carteirinha").on("error", function() {
+    $(this).attr("src", "imagens/sem_foto.png");
+  });
+
+  var image = new Image();
+    var video = document.getElementById('webCamera');
+    video.setAttribute("playsinline", true);
+    var dragStart,dragged;
+    var snapshotCanvas = document.getElementById('snapshot');
+    var lastX=snapshotCanvas.width/2, lastY=snapshotCanvas.height/2;
+    var ctx = snapshotCanvas.getContext('2d');
+    trackTransforms(ctx);
+
+    function trackTransforms(ctx){
+      var svg = document.createElementNS("http://www.w3.org/2000/svg",'svg');
+      var xform = svg.createSVGMatrix();
+      ctx.getTransform = function(){ return xform; };
+
+      var savedTransforms = [];
+      var save = ctx.save;
+      ctx.save = function(){
+          savedTransforms.push(xform.translate(0,0));
+          return save.call(ctx);
+      };
+    
+      var restore = ctx.restore;
+      ctx.restore = function(){
+        xform = savedTransforms.pop();
+        return restore.call(ctx);
+		      };
+
+      var scale = ctx.scale;
+      ctx.scale = function(sx,sy){
+        xform = xform.scaleNonUniform(sx,sy);
+        return scale.call(ctx,sx,sy);
+		      };
+    
+      var rotate = ctx.rotate;
+      ctx.rotate = function(radians){
+          xform = xform.rotate(radians*180/Math.PI);
+          return rotate.call(ctx,radians);
+      };
+    
+      var translate = ctx.translate;
+      ctx.translate = function(dx,dy){
+          xform = xform.translate(dx,dy);
+          return translate.call(ctx,dx,dy);
+      };
+    
+      var transform = ctx.transform;
+      ctx.transform = function(a,b,c,d,e,f){
+          var m2 = svg.createSVGMatrix();
+          m2.a=a; m2.b=b; m2.c=c; m2.d=d; m2.e=e; m2.f=f;
+          xform = xform.multiply(m2);
+          return transform.call(ctx,a,b,c,d,e,f);
+      };
+    
+      var setTransform = ctx.setTransform;
+      ctx.setTransform = function(a,b,c,d,e,f){
+          xform.a = a;
+          xform.b = b;
+          xform.c = c;
+          xform.d = d;
+          xform.e = e;
+          xform.f = f;
+          return setTransform.call(ctx,a,b,c,d,e,f);
+      };
+    
+      var pt  = svg.createSVGPoint();
+      ctx.transformedPoint = function(x,y){
+          pt.x=x; pt.y=y;
+          return pt.matrixTransform(xform.inverse());
+      }
+	}   
+    
+    function redraw(){
+        
+          var p1 = ctx.transformedPoint(0,0);
+          var p2 = ctx.transformedPoint(snapshotCanvas.width,snapshotCanvas.height);
+          ctx.clearRect(p1.x,p1.y,p2.x-p1.x,p2.y-p1.y);
+
+          ctx.save();
+          ctx.setTransform(1,0,0,1,0,0);
+          ctx.clearRect(0,0,snapshotCanvas.width,snapshotCanvas.height);
+          ctx.restore();
+        
+            ctx.drawImage(image,0,0);
+
+        }
+        redraw();
+
+    if (navigator.mediaDevices.getUserMedia) {
+		navigator.mediaDevices.getUserMedia({audio: false, video: true, facingMode: 'user'/*, width: 305, height: 400*/})
+		.then( function(stream) {
+			//Definir o elemento vídeo a carregar o capturado pela webcam
+			video.srcObject = stream;
+		}).catch(function(error) {
+			alert("Nenhuma webcam detectada!!");
+    });
+    }
+
+     
+    $("#take").click(function(){
+	
+    //Desenhando e convertendo as dimensões
+	ctx.drawImage(video, 0, 0, snapshotCanvas.width, snapshotCanvas.height);
+	
+	//Criando o JPG
+	var dataURI = snapshotCanvas.toDataURL('image/jpeg'); //O resultado é um BASE64 de uma imagem.
+        document.querySelector("#base_img").value = dataURI;
+        $("#modal_webcam").data("kendoWindow").close();
+        fnc_foto();
+        image.src = dataURI; 
+    })
+    snapshotCanvas.addEventListener('mousedown',function(evt){
+          document.body.style.mozUserSelect = document.body.style.webkitUserSelect = document.body.style.userSelect = 'none';
+          lastX = evt.offsetX || (evt.pageX - snapshotCanvas.offsetLeft);
+          lastY = evt.offsetY || (evt.pageY - snapshotCanvas.offsetTop);
+          dragStart = ctx.transformedPoint(lastX,lastY);
+          dragged = false;
+      },false);
+    
+    snapshotCanvas.addEventListener('mousemove',function(evt){
+         lastX = evt.offsetX || (evt.pageX - snapshotCanvas.offsetLeft);
+         lastY = evt.offsetY || (evt.pageY - snapshotCanvas.offsetTop);
+         dragged = true;
+         if (dragStart){
+           var pt = ctx.transformedPoint(lastX,lastY);
+           ctx.translate(pt.x-dragStart.x,pt.y-dragStart.y);
+           redraw();
+               }
+     },false);
+    
+      snapshotCanvas.addEventListener('mouseup',function(evt){
+          dragStart = null;
+          if (!dragged) zoom(evt.shiftKey ? -1 : 1 );
+      },false);
+
+      var scaleFactor = 1.01;
+
+      var zoom = function(clicks){
+          var pt = ctx.transformedPoint(lastX,lastY);
+          ctx.translate(pt.x,pt.y);
+          var factor = Math.pow(scaleFactor,clicks);
+          ctx.scale(factor,factor);
+          ctx.translate(-pt.x,-pt.y);
+          redraw();
+      }
+
+      var handleScroll = function(evt){
+          var delta = evt.wheelDelta ? evt.wheelDelta/40 : evt.detail ? -evt.detail : 0;
+          if (delta) zoom(delta);
+          return evt.preventDefault() && false;
+      };
+    
+      snapshotCanvas.addEventListener('DOMMouseScroll',handleScroll,false);
+      snapshotCanvas.addEventListener('mousewheel',handleScroll,false);
+});
+
+function carregaCombos() {
+  carregaCart();
+}
+
+function carregaCart() {
+  var v_aluno = $("#aluno").val();
+  var qtd_ra = v_aluno.length;
+
+  if(qtd_ra == 6){
+    var v_aluno = '0'+v_aluno;
+  }
+
+  $("#carteirinha").show();
+
+  $.ajax({
+    type: "POST",
+    url: "banco/ipm_carteirinha/carregaDadosAluno.php",
+    data: {
+      aluno: v_aluno
+    },
+    dataType: "json",
+    success: function(json) {
+      v_ALUNO = json.carregaDadosAluno[0].RA;
+      var v_NOME_COMPL = json.carregaDadosAluno[0].NOME;
+      var v_NOME = json.carregaDadosAluno[0].DESC_ABREV;
+      var v_FACULDADE = json.carregaDadosAluno[0].FACULDADE;
+      v_FOTO_PESSOA = json.carregaDadosAluno[0].FOTO;
+      var v_DT_VENC_CARTEIRINHA = json.carregaDadosAluno[0].VALIDADE;
+      var v_DT_NASC = json.carregaDadosAluno[0].DT_NASC;
+      var v_TURMA = json.carregaDadosAluno[0].TURMA;
+      v_VISUAL_PARA = json.carregaDadosAluno[0].VISUAL_PARA;
+
+      $("#txt_aluno").text(v_ALUNO);
+      $("#txt_nome_aluno").text(v_NOME_COMPL);
+      $("#txt_nome_curso").text(v_NOME);
+      $("#txt_faculdade").text(v_FACULDADE);
+      $("#txt_foto").text(v_FOTO_PESSOA);
+      $("#txt_vencimento").text(v_DT_VENC_CARTEIRINHA);
+      $("#txt_nasc").text(v_DT_NASC);
+      $("#txt_turma").text(v_TURMA);
+      $("#visual_para").text(v_VISUAL_PARA);
+
+      if(v_FOTO_PESSOA == 0){
+        fnc_webcam();
+         $('#carteirinha').hide();
+      }
+
+      if (v_VISUAL_PARA == "ESCOLA") {
+        $("#bt_foto").hide();
+        $("#bt_selecionar").hide();
+      }else{
+        $("#bt_foto").show();
+        $("#bt_selecionar").show();
+      }
+      
+
+      var timestamp = new Date().getTime();
+      var url =
+        "https://app.anchieta.br/imprimir_carteirinha/banco/ipm_carteirinha/pegaImagem.php?aluno=" +
+        v_ALUNO +
+        "&a=" +
+        timestamp;
+      $("#foto_carteirinha").attr("src", url);
+
+      $("#botoes").show();
+      $(".page-loader-wrapper").hide();
+
+      if (v_VISUAL_PARA === "ESCOLA") {
+        $("#carteirinha").removeClass("bg-carteirinha1");
+        $("#carteirinha").addClass("bg-carteirinha");
+        $("#carteirinha").show();
+      } else {
+        $("#carteirinha").removeClass("bg-carteirinha");
+        $("#carteirinha").addClass("bg-carteirinha1");
+        $("#carteirinha").show();
+      }
+
+      //verifica se o aluno não possui foto
+      if (v_FOTO_PESSOA === "SEM FOTO") {
+        $("#buttunComFoto").hide();
+        $("#buttonSemFoto").show();
+        //alert("A foto da sua carteirinha ainda não foi cadastrada, quando possível comparecer na secretaria para o cadastramento.");
+      }
+    },
+    error: function() {
+      popupNotification.show("Não existe parametros!", "error");
+      $("#carteirinha").hide();
+      $("#botoes").hide();
+    }
+  });
+
+  //console.log(v_aluno);
+}
+
+function ipm_carterinha() {
+  if (v_FOTO_PESSOA === "SEM FOTO") {
+    $("#popupSemFoto").kendoWindow({
+      modal: true
+    });
+    $("#popupSemFoto")
+      .data("kendoWindow")
+      .content(
+        "A foto da sua carteirinha ainda não foi cadastrada, quando possível comparecer na secretaria para o cadastramento."
+      )
+      .open();
+    return;
+  } else {
+    $.ajax({
+      type: "POST",
+      url: "banco/ipm_carteirinha/verificaAluno.php",
+      data: {
+        aluno: v_ALUNO
+      },
+      dataType: "json",
+      success: function(json) {
+        
+        if (json.verificaAluno === 1) {
+          if (v_VISUAL_PARA === "ESCOLA") {
+            relatorio = "CarteirinhaEscola.rpt";
+          } else {
+            relatorio = "CarteirinhaFaculdade.rpt";
+          }
+
+          $("#formIndex").empty();
+          var v_imput =
+            "<input type='hidden' id='RELATORIO' name='RELATORIO' value=''>" +
+            "<input type='hidden' id='BANCO' name='BANCO' value='2'>" +
+            "<input type='hidden' id='prt_aluno' name='prt_aluno' value=''>";
+
+          var relatorio;
+          $(v_imput).appendTo("#formIndex");
+
+          $("#RELATORIO")
+            .val(relatorio)
+            .val();
+          $("#prt_aluno").val($("#aluno").val());
+          $("#formIndex").submit();
+        } else {
+          alert("Você não esta matriculado(a)");
+        }
+      }
+    });
+  }
+}
+
+function fnc_foto(){ 
+  doc_Modal_foto =  $("#modal_foto"); 
+  doc_Modal_foto.kendoWindow({
+                         
+    title: "Clique para capturar foto!",
+    modal: true,
+    //width: 480,
+    //height: 550,                        
+    //pinned: true,
+      resizable: false,
+      visible: false,
+      actions: ["Pin","Close", "Maximize"]
+      
+    
+  }).data("kendoWindow").center().open();
+         
+ }
+
+ //fecha os modal foto e recarrega o modal web cam
+ function close_windows() {
+  $('div.k-window').each(function(index) {
+   $(this).hide();
+  fnc_webcam();
+     
+  });
+ };
+
+function fnc_webcam(){
+   /* essa funçao abre o modal na posição do click do mouse, mas é possivel abrir no centro da tela */    
+    doc_Modal =  $("#modal_webcam");
+    doc_Modal.kendoWindow({
+                          
+    title: "Clique para capturar foto!",
+    modal: true,
+    //width: 480,
+    //height: 550,
+    //pinned: true,
+    resizable: false,
+    visible: false,
+    actions: ["Pin","Close", "Maximize"]
+    
+  }).data("kendoWindow").center().open();     
+}
+
+function SalvarFoto(){   
+    var v_aluno = $("#aluno").val();
+    var v_foto = $("#base_img").val();
+   
+    $.ajax({
+      type:"POST",
+      url: "banco/ipm_carteirinha/atualiza_foto.php",
+      data:{                            
+          Aluno: v_aluno,
+          Foto: v_foto
+      },
+      success: function(texto){
+        if (texto == "ok"){
+          $("#modal_foto").data("kendoWindow").close();
+          $("#modal_webcam").data("kendoWindow").close();
+          alert("Foto Enviada com Sucesso !");
+          $("#aluno_form_recarregar").val(btoa(v_aluno));
+          //$("#form_Recarregar").submit();
+          document.getElementById("form_Recarregar").submit();
+        }else{
+          alert("Erro, tente novamente.");
+        }
+      }
+    });        
+}  
+
+function SalvarFotoUpload(){   
+  var v_aluno = $("#aluno").val();
+  var v_foto = $("#base_img_upload").val();
+ 
+  $.ajax({
+    type:"POST",
+    url: "banco/ipm_carteirinha/atualiza_foto.php",
+    data:{                            
+        Aluno: v_aluno,
+        Foto: v_foto
+    },
+    success: function(texto){
+      if (texto == "ok"){
+        $("#modal_foto_upload").data("kendoWindow").close();
+        alert("Foto Enviada com Sucesso !");
+        $("#aluno_form_recarregar").val(btoa(v_aluno));
+        document.getElementById("form_Recarregar").submit();
+      }else{
+        alert("Erro, tente novamente.");
+      }
+    }
+  });        
+}  
+
+function fnc_selecionar_foto(){
+  var imageLoader = document.getElementById('imageLoader');
+imageLoader.addEventListener('change', handleImage, false);
+var canvas = document.getElementById('imageCanvas');
+var ctx = canvas.getContext('2d');
+
+function handleImage(e) {
+
+    doc_Modal_foto =  $("#modal_foto_upload"); 
+      doc_Modal_foto.kendoWindow({                        
+        title: "Minha Foto!",
+        modal: true,
+        resizable: false,
+        visible: false,
+        actions: ["Pin","Close", "Maximize"]  
+      }).data("kendoWindow").center().open();
+        
+
+      var reader = new FileReader();
+      reader.onload = function(event) {
+        var img = new Image();
+        img.src = event.target.result;
+        img.onload = function() {
+          canvas.width = img.width;
+          canvas.height = img.height;
+          ctx.drawImage(img, 0, 0);
+        }
+
+        var canvas_img = event.target.result;
+        document.querySelector("#base_img_upload").value = canvas_img;
+        
+      }
+      reader.readAsDataURL(e.target.files[0]);
+  }
+
+  $("#imageLoader").click();
+}

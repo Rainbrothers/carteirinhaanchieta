@@ -1,0 +1,203 @@
+#geral {
+  display: flex;
+  flex-direction: column;
+}
+
+.theme-blue {
+  margin-left: -270px;
+}
+
+#botoes {
+  margin-top: 15px;
+  margin-left: -15px;
+}
+
+.table-responsive {
+  display: flex;
+  flex-direction: column;
+}
+
+#bt_ipm {
+  margin-left: 0px !important;
+}
+
+/* STYLO CARTEIRINHA */
+
+.bg-carteirinha {
+  background-image: url(../../imagens/carteirinha.jpg) !important;
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  position: absolute;
+  width: 700px;
+  height: 500px;
+}
+
+.bg-carteirinha1 {
+  background-image: url(../../imagens/carteirinha_faculdade.jpg) !important;
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  position: absolute;
+  width: 700px;
+  height: 500px;
+}
+
+.curso {
+  position: relative;
+  top: 180px;
+  left: 20px;
+  font-size: 20px;
+  font-family: Arial;
+}
+
+.ra {
+  position: relative;
+  top: 190px;
+  left: 20px;
+  font-size: 20px;
+  font-family: Arial;
+}
+
+.dt_nasc {
+  position: relative;
+  top: 190px;
+  left: 20px;
+  font-size: 20px;
+  font-family: Arial;
+  padding-left: -10%;
+}
+
+.turma {
+  position: relative;
+  top: 190px;
+  left: 20px;
+  font-size: 20px;
+  font-family: Arial;
+}
+
+.nome {
+  position: relative;
+  top: 13px;
+  left: 20px;
+  font-size: 18px;
+  font-family: Arial;
+}
+
+.validade {
+  position: relative;
+  top: 45px;
+  left: 69px;
+  color: white;
+  font-size: 20px;
+  font-family: Arial;
+  float: inherit;
+}
+
+.foto1 {
+  position: relative;
+  top: 37px;
+  left: 24px;
+  width: 179px;
+  height: 192px;
+}
+
+.botoes {
+  margin-left: 4px;
+  margin-top: 10px;
+  width: 274.5px;
+  height: 130px;
+  -webkit-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  -moz-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+#textIpmCart {
+  border-bottom: rgba(0, 0, 0, 0.2) solid thin;
+  width: 274.5px;
+  margin-left: -15px;
+}
+
+#carteirinha {
+  margin-top: 150px !important;
+  border-radius: 30px;
+}
+
+@media screen and (max-width: 868px) {
+  .navbar {
+    height: 70px !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .navbar {
+    height: auto !important;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  #carteirinha {
+    transform: rotate(90deg);
+    margin-left: -110px;
+    width: 420px;
+    height: 300px;
+    margin-top: 290px !important;
+  }
+
+  .foto1 {
+    position: relative;
+    top: -19px;
+    left: 10%;
+    width: 107.4px;
+    height: 115.5px;
+  }
+
+  .validade {
+    position: relative;
+    top: -10px;
+    left: 41.4px;
+    color: white;
+    font-size: 12px;
+    font-family: Arial;
+    float: inherit;
+  }
+
+  .curso {
+    position: relative;
+    top: 108px;
+    left: 12px;
+    font-size: 12px;
+    font-family: Arial;
+  }
+
+  .ra {
+    position: relative;
+    top: 112px;
+    left: 12px;
+    font-size: 12px;
+    font-family: Arial;
+  }
+
+  .dt_nasc {
+    position: relative;
+    top: 112px;
+    left: 12px;
+    font-size: 12px;
+    font-family: Arial;
+    padding-left: -10%;
+  }
+
+  .turma {
+    position: relative;
+    top: 112px;
+    left: 12px;
+    font-size: 12px;
+    font-family: Arial;
+  }
+
+  .nome {
+    position: relative;
+    top: 7.8px;
+    left: 12px;
+    font-size: 10.8px;
+    font-family: Arial;
+  }
+}

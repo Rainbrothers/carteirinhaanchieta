@@ -1,0 +1,16 @@
+@charset "utf-8";
+/* CSS Document */
+
+body{
+	font-family: Verdana, Geneva, sans-serif !Important;
+	font-size:12px !Important;
+}
+
+input.totalcanc{
+	background:#F9F9F9; 
+	border: 0px;
+	font-weight: bold;
+	width: 50px;
+	font-family: Verdana, Geneva, sans-serif !Important;
+	font-size:13px !Important;
+}
